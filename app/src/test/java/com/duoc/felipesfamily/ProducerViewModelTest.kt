@@ -42,6 +42,7 @@ class ProducerViewModelTest {
             ServiceEntity(1L, "Fumigación con dron", "zona, cultivo", 40)
         )
         coEvery { anyConstructed<ProducerRepository>().needsForProducer(any()) } returns emptyList()
+        coEvery { anyConstructed<ProducerRepository>().syncNeeds(any()) } returns Unit
         coEvery { anyConstructed<ProducerRepository>().unseenNotifications(any()) } returns emptyList()
         coEvery { anyConstructed<ProducerRepository>().allActiveProviders() } returns emptyList()
 
@@ -108,5 +109,6 @@ class ProducerViewModelTest {
 
         assertEquals(expectedWeather, viewModel.weatherSummary.value)
         coVerify(exactly = 1) { anyConstructed<ProducerRepository>().fetchZoneWeatherSummary("Zona Sur-2") }
+        coVerify(exactly = 1) { anyConstructed<ProducerRepository>().syncNeeds(1L) }
     }
 }

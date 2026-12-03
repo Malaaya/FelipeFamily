@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import androidx.room.Update
 
 /** Resultado de unir usuario + perfil de prestador. */
@@ -116,6 +117,20 @@ interface NeedDao {
 
     @Query("SELECT * FROM needs WHERE producerId = :producerId ORDER BY id DESC")
     suspend fun byProducer(producerId: Long): List<NeedEntity>
+
+    @Query("SELECT * FROM needs WHERE remoteId = :remoteId LIMIT 1")
+    suspend fun byRemoteId(remoteId: Long): NeedEntity?
+
+    @Transaction
+    suspend fun upsertByRemoteId(remoteId: Long, need: NeedEntity): Long {
+        val existing = byRemoteId(remoteId)
+        return if (existing == null) {
+            insert(need.copy(remoteId = remoteId))
+        } else {
+            update(need.copy(id = existing.id, remoteId = remoteId))
+            existing.id
+        }
+    }
 }
 
 @Dao

@@ -42,7 +42,7 @@ data class SessionEntity(
 )
 
 /** Necesidad de servicio registrada por un productor. */
-@Entity(tableName = "needs")
+@Entity(tableName = "needs", indices = [Index(value = ["remoteId"], unique = true)])
 data class NeedEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val producerId: Long,
@@ -52,7 +52,8 @@ data class NeedEntity(
     val zone: String,
     val period: String,
     val product: String,
-    val status: String = NeedStatus.NEW
+    val status: String = NeedStatus.NEW,
+    val remoteId: Long? = null
 )
 
 /** Perfil demostrativo de un prestador de servicios. */

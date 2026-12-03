@@ -108,7 +108,13 @@ class ProducerViewModel(app: Application) : AndroidViewModel(app) {
         _selected.value = null
         _results.value = emptyList()
         _form.value = NeedForm()
-        if (user != null) viewModelScope.launch { loadCatalog(); loadNeeds(); refreshAlerts() }
+        val producer = user
+        if (producer != null) viewModelScope.launch {
+            loadCatalog()
+            producerRepository.syncNeeds(producer.id)
+            loadNeeds()
+            refreshAlerts()
+        }
     }
 
     private suspend fun loadNeeds() {
@@ -160,12 +166,12 @@ class ProducerViewModel(app: Application) : AndroidViewModel(app) {
                     surfaceHa = Validators.parseSurface(f.surface) ?: 0.0,
                     zone = f.zone.trim(), period = f.period.trim(), product = f.product
                 )
-                val id = producerRepository.insertNeed(need)
-                val savedNeed = need.copy(id = id)
+                val savedNeed = producerRepository.insertNeed(need)
                 prepareLocalMatch(savedNeed)
                 launchWeather(savedNeed.zone)
                 _form.value = NeedForm(service = f.service)
-                viewModelScope.launch { loadNeeds() }
+                producerRepository.syncNeeds(u.id)
+                loadNeeds()
                 onDone()
             } finally {
                 saving = false
