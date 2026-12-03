@@ -36,14 +36,14 @@ interface TecmundoApiService {
 
     // 7. POST: Enviar manifestación de interés de un productor a un prestador
     @POST("intereses")
-    suspend fun sendInterest(@Body interest: InterestRequestDto): InterestRequestDto
+    suspend fun sendInterest(@Body interest: InterestRequestDto)
 
     // 8. PUT: Aceptar o rechazar vinculación simulada (Prestador)
     @PUT("intereses/{id}/estado")
     suspend fun updateInterestStatus(
         @Path("id") interestId: Long,
-        @Body statusBody: Map<String, String>
-    ): InterestRequestDto
+        @Body estadoBody: InterestStatusUpdateDto
+    )
 
     // 9. DELETE: Eliminar cuenta de usuario (Administrador)
     @DELETE("usuarios/{id}")

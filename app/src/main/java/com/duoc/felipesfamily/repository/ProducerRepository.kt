@@ -49,7 +49,7 @@ class ProducerRepository(context: Context) {
             runCatching {
                 api.createNeed(
                     NeedDto(
-                        id = localId,
+                        id = null,
                         idProductor = need.producerId,
                         servicio = need.service,
                         cultivo = need.crop,

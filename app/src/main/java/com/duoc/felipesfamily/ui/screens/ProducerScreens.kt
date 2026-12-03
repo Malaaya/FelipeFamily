@@ -30,6 +30,9 @@ import com.duoc.felipesfamily.ui.theme.SuccessGreen
 import com.duoc.felipesfamily.util.NotificationHelper
 import com.duoc.felipesfamily.viewmodel.ProducerViewModel
 import com.duoc.felipesfamily.util.LocationHelper
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun ProducerNeedsScreen(vm: ProducerViewModel, bar: @Composable () -> Unit, onNew: () -> Unit, onOpen: () -> Unit) {
@@ -77,12 +80,19 @@ fun NewNeedScreen(vm: ProducerViewModel, bar: @Composable () -> Unit, onBack: ()
     val services by vm.services.collectAsState()
     val confirming by vm.confirming.collectAsState()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val detectZone = {
+        scope.launch {
+            val zone = withContext(Dispatchers.IO) {
+                LocationHelper.detectReferentialZone(context)
+            }
+            zone?.let { vm.onFormChange(zone = it) }
+        }
+    }
     val gpsLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { permissions ->
-        if (permissions.values.any { it }) {
-            LocationHelper.detectReferentialZone(context)?.let { vm.onFormChange(zone = it) }
-        }
+        if (permissions.values.any { it }) detectZone()
     }
     ScreenScaffold(title = "Nueva necesidad", onBack = onBack, bottomBar = bar) { padding ->
         ScrollColumn(padding) {
@@ -104,7 +114,7 @@ fun NewNeedScreen(vm: ProducerViewModel, bar: @Composable () -> Unit, onBack: ()
                 text = "Detectar mi zona por GPS",
                 onClick = {
                     if (LocationHelper.hasPermission(context)) {
-                        LocationHelper.detectReferentialZone(context)?.let { vm.onFormChange(zone = it) }
+                        detectZone()
                     } else {
                         gpsLauncher.launch(
                             arrayOf(

@@ -14,11 +14,13 @@ import com.duoc.felipesfamily.util.Matching
 import com.duoc.felipesfamily.util.MatchResult
 import com.duoc.felipesfamily.util.NotificationHelper
 import com.duoc.felipesfamily.util.Validators
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 data class NeedForm(
     val service: String = "",
@@ -172,7 +174,11 @@ class ProducerViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private suspend fun prepareLocalMatch(need: NeedEntity) {
-        val found = Matching.compute(need, producerRepository.allActiveProviders())
+        _weatherSummary.value = null
+        val providers = producerRepository.allActiveProviders()
+        val found = withContext(Dispatchers.Default) {
+            Matching.compute(need, providers)
+        }
         var current = need
         if (found.isNotEmpty() && need.status == NeedStatus.NEW) {
             current = need.copy(status = NeedStatus.MATCHED)
@@ -181,7 +187,6 @@ class ProducerViewModel(app: Application) : AndroidViewModel(app) {
         _selected.value = current
         _results.value = found
         _chosen.value = 0
-        _weatherSummary.value = null
     }
 
     private fun launchWeather(zone: String) {
@@ -195,8 +200,8 @@ class ProducerViewModel(app: Application) : AndroidViewModel(app) {
         selecting = true
         viewModelScope.launch {
             try {
-                prepareLocalMatch(need)
                 launchWeather(need.zone)
+                prepareLocalMatch(need)
                 onDone()
                 viewModelScope.launch { loadNeeds() }
             } finally {

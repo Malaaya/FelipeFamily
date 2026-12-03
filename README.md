@@ -22,15 +22,15 @@ Xano es el único backend de la aplicación. La persistencia local y el funciona
 
 | # | Método | Endpoint | Uso |
 |---|---|---|---|
-| 1 | `GET` | `/api/services` | Obtener el catálogo de servicios agrícolas. |
-| 2 | `POST` | `/api/services` | Crear un servicio en el catálogo como administrador. |
-| 3 | `GET` | `/api/needs/producer/{producerId}` | Listar las necesidades registradas por un productor. |
-| 4 | `POST` | `/api/needs` | Registrar una nueva necesidad agrícola. |
-| 5 | `GET` | `/api/providers` | Obtener las prestaciones activas para el motor de matching. |
-| 6 | `POST` | `/api/providers` | Registrar o actualizar el perfil de servicio de un prestador. |
-| 7 | `POST` | `/api/interests` | Enviar una manifestación de interés de un productor a un prestador. |
-| 8 | `PUT` | `/api/interests/{id}/status` | Aceptar o rechazar una vinculación simulada. |
-| 9 | `DELETE` | `/api/users/{id}` | Eliminar una cuenta de usuario desde el flujo de administrador. |
+| 1 | `GET` | `/servicios` | Obtener el catálogo de servicios agrícolas. |
+| 2 | `POST` | `/servicios` | Crear un servicio en el catálogo como administrador. |
+| 3 | `GET` | `/necesidades/productor/{producerId}` | Listar las necesidades registradas por un productor. |
+| 4 | `POST` | `/necesidades` | Registrar una nueva necesidad agrícola. |
+| 5 | `GET` | `/prestadores` | Obtener las prestaciones activas para el motor de matching. |
+| 6 | `POST` | `/prestadores` | Registrar o actualizar el perfil de servicio de un prestador. |
+| 7 | `POST` | `/intereses` | Enviar una manifestación de interés de un productor a un prestador. |
+| 8 | `PUT` | `/intereses/{id}/estado` | Aceptar o rechazar una vinculación simulada. |
+| 9 | `DELETE` | `/usuarios/{id}` | Eliminar una cuenta de usuario desde el flujo de administrador. |
 | 10 | `GET` | `https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current_weather=true` | Consultar el clima actual y el viento para evaluar condiciones de vuelo de drones. |
 
 ## Recursos nativos

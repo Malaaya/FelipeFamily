@@ -40,6 +40,10 @@ data class InterestRequestDto(
     val estado: String
 )
 
+data class InterestStatusUpdateDto(
+    val estado: String
+)
+
 /** DTO de respuesta de la API externa Open-Meteo (clima actual para fumigación con dron). */
 data class WeatherResponseDto(
     @SerializedName("current_weather") val currentWeather: CurrentWeatherDto?

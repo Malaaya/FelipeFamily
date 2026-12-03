@@ -7,6 +7,7 @@ import com.duoc.felipesfamily.data.NeedEntity
 import com.duoc.felipesfamily.data.NeedStatus
 import com.duoc.felipesfamily.data.NotificationEntity
 import com.duoc.felipesfamily.data.ProviderProfileEntity
+import com.duoc.felipesfamily.network.InterestStatusUpdateDto
 import com.duoc.felipesfamily.network.ProviderServiceDto
 import com.duoc.felipesfamily.network.RetrofitClient
 import kotlinx.coroutines.CoroutineScope
@@ -69,7 +70,7 @@ class ProviderRepository(context: Context) {
         database.interestDao().setStatus(interestId, status)
         syncScope.launch {
             runCatching {
-                api.updateInterestStatus(interestId, mapOf("status" to status))
+                api.updateInterestStatus(interestId, InterestStatusUpdateDto(estado = status))
             }
         }
     }

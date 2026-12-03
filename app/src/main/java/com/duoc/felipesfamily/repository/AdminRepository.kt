@@ -73,7 +73,7 @@ class AdminRepository(context: Context) {
             runCatching {
                 api.createService(
                     ServiceCatalogDto(
-                        id = id,
+                        id = null,
                         nombre = service.name,
                         criterios = service.criteria,
                         radioKm = service.radiusKm
