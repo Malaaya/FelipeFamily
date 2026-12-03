@@ -11,41 +11,41 @@ import retrofit2.http.Path
 interface TecmundoApiService {
 
     // 1. GET: Obtener catálogo de servicios agrícolas
-    @GET("services")
+    @GET("servicios")
     suspend fun getServices(): List<ServiceCatalogDto>
 
     // 2. POST: Crear un nuevo servicio en el catálogo (Administrador)
-    @POST("services")
+    @POST("servicios")
     suspend fun createService(@Body service: ServiceCatalogDto): ServiceCatalogDto
 
     // 3. GET: Listar necesidades de un productor
-    @GET("needs/producer/{producerId}")
+    @GET("necesidades/productor/{producerId}")
     suspend fun getNeedsByProducer(@Path("producerId") producerId: Long): List<NeedDto>
 
     // 4. POST: Registrar una nueva necesidad agrícola (Productor)
-    @POST("needs")
+    @POST("necesidades")
     suspend fun createNeed(@Body need: NeedDto): NeedDto
 
     // 5. GET: Obtener prestaciones activas para el motor de matching
-    @GET("providers")
+    @GET("prestadores")
     suspend fun getActiveProviders(): List<ProviderServiceDto>
 
     // 6. POST: Registrar o actualizar prestación de servicio (Prestador)
-    @POST("providers")
+    @POST("prestadores")
     suspend fun saveProviderProfile(@Body profile: ProviderServiceDto): ProviderServiceDto
 
     // 7. POST: Enviar manifestación de interés de un productor a un prestador
-    @POST("interests")
+    @POST("intereses")
     suspend fun sendInterest(@Body interest: InterestRequestDto): InterestRequestDto
 
     // 8. PUT: Aceptar o rechazar vinculación simulada (Prestador)
-    @PUT("interests/{id}/status")
+    @PUT("intereses/{id}/estado")
     suspend fun updateInterestStatus(
         @Path("id") interestId: Long,
         @Body statusBody: Map<String, String>
     ): InterestRequestDto
 
     // 9. DELETE: Eliminar cuenta de usuario (Administrador)
-    @DELETE("users/{id}")
+    @DELETE("usuarios/{id}")
     suspend fun deleteUser(@Path("id") userId: Long)
 }
