@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
 
 class AdminRepository(context: Context) {
     private val database = AppDatabase.get(context)
-    private val api = RetrofitClient.backendApi
+    private val api = RetrofitClient.xanoApi
     private val syncScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     suspend fun allUsers(): List<UserEntity> = database.userDao().all()

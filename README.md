@@ -17,7 +17,8 @@ Nicolás Robles
 
 ## Integración de API
 
-El proyecto consume 10 endpoints: nueve de los microservicios propios de TECMUNDO y uno de la API externa Open-Meteo.
+Xano es el único backend de la aplicación. La persistencia local y el funcionamiento de la UI continúan usando Room. Open-Meteo como API externa únicamente para consultar el clima.
+
 
 | # | Método | Endpoint | Uso |
 |---|---|---|---|
@@ -31,8 +32,6 @@ El proyecto consume 10 endpoints: nueve de los microservicios propios de TECMUND
 | 8 | `PUT` | `/api/interests/{id}/status` | Aceptar o rechazar una vinculación simulada. |
 | 9 | `DELETE` | `/api/users/{id}` | Eliminar una cuenta de usuario desde el flujo de administrador. |
 | 10 | `GET` | `https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current_weather=true` | Consultar el clima actual y el viento para evaluar condiciones de vuelo de drones. |
-
-Los microservicios propios usan como base `http://10.0.2.2:8080/` desde el emulador de Android Studio. La API externa usa Open-Meteo.
 
 ## Recursos nativos
 

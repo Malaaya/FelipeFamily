@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 
 class ProducerRepository(context: Context) {
     private val database = AppDatabase.get(context)
-    private val api = RetrofitClient.backendApi
+    private val api = RetrofitClient.xanoApi
     private val weatherApi = RetrofitClient.weatherApi
     private val syncScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 

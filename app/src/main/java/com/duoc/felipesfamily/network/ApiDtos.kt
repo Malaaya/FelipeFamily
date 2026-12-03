@@ -2,7 +2,7 @@ package com.duoc.felipesfamily.network
 
 import com.google.gson.annotations.SerializedName
 
-/** DTO para comunicación con los microservicios Spring Boot de TECMUNDO. */
+/** DTOs para comunicación con la API de Xano. */
 data class NeedDto(
     val id: Long? = null,
     @SerializedName("id_productor") val idProductor: Long,
