@@ -32,14 +32,14 @@ class ProviderRepository(context: Context) {
                 api.saveProviderProfile(
                     ProviderServiceDto(
                         id = id,
-                        userId = profile.userId,
-                        displayName = profile.displayName,
-                        services = profile.services,
-                        coverageKm = profile.coverageKm,
-                        capacityHaDay = profile.capacityHaDay,
-                        experienceYears = profile.experienceYears,
-                        availability = profile.availability,
-                        active = profile.active
+                        idUsuario = profile.userId,
+                        nombreVisible = profile.displayName,
+                        servicios = profile.services,
+                        coberturaKm = profile.coverageKm,
+                        capacidadHaDia = profile.capacityHaDay,
+                        anosExperiencia = profile.experienceYears,
+                        disponibilidad = profile.availability,
+                        activo = profile.active
                     )
                 )
             }

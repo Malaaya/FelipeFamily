@@ -50,14 +50,14 @@ class ProducerRepository(context: Context) {
                 api.createNeed(
                     NeedDto(
                         id = localId,
-                        producerId = need.producerId,
-                        service = need.service,
-                        crop = need.crop,
-                        surfaceHa = need.surfaceHa,
-                        zone = need.zone,
-                        period = need.period,
-                        product = need.product,
-                        status = need.status
+                        idProductor = need.producerId,
+                        servicio = need.service,
+                        cultivo = need.crop,
+                        superficieHa = need.surfaceHa,
+                        zona = need.zone,
+                        periodo = need.period,
+                        producto = need.product,
+                        estado = need.status
                     )
                 )
             }
@@ -81,9 +81,9 @@ class ProducerRepository(context: Context) {
             runCatching {
                 api.sendInterest(
                     InterestRequestDto(
-                        needId = needId,
-                        providerId = providerId,
-                        status = InterestStatus.SENT
+                        idNecesidad = needId,
+                        idPrestador = providerId,
+                        estado = InterestStatus.SENT
                     )
                 )
             }

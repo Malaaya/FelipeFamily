@@ -74,9 +74,9 @@ class AdminRepository(context: Context) {
                 api.createService(
                     ServiceCatalogDto(
                         id = id,
-                        name = service.name,
-                        criteria = service.criteria,
-                        radiusKm = service.radiusKm
+                        nombre = service.name,
+                        criterios = service.criteria,
+                        radioKm = service.radiusKm
                     )
                 )
             }

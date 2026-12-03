@@ -5,39 +5,39 @@ import com.google.gson.annotations.SerializedName
 /** DTO para comunicación con los microservicios Spring Boot de TECMUNDO. */
 data class NeedDto(
     val id: Long? = null,
-    val producerId: Long,
-    val service: String,
-    val crop: String,
-    val surfaceHa: Double,
-    val zone: String,
-    val period: String,
-    val product: String,
-    val status: String
+    @SerializedName("id_productor") val idProductor: Long,
+    val servicio: String,
+    val cultivo: String,
+    @SerializedName("superficie_ha") val superficieHa: Double,
+    val zona: String,
+    val periodo: String,
+    val producto: String,
+    val estado: String
 )
 
 data class ProviderServiceDto(
     val id: Long? = null,
-    val userId: Long,
-    val displayName: String,
-    val services: String,
-    val coverageKm: Int,
-    val capacityHaDay: Int,
-    val experienceYears: Int,
-    val availability: String,
-    val active: Boolean
+    @SerializedName("id_usuario") val idUsuario: Long,
+    @SerializedName("nombre_visible") val nombreVisible: String,
+    val servicios: String,
+    @SerializedName("cobertura_km") val coberturaKm: Int,
+    @SerializedName("capacidad_ha_dia") val capacidadHaDia: Int,
+    @SerializedName("anos_experiencia") val anosExperiencia: Int,
+    val disponibilidad: String,
+    val activo: Boolean
 )
 
 data class ServiceCatalogDto(
     val id: Long? = null,
-    val name: String,
-    val criteria: String,
-    val radiusKm: Int
+    val nombre: String,
+    val criterios: String,
+    @SerializedName("radio_km") val radioKm: Int
 )
 
 data class InterestRequestDto(
-    val needId: Long,
-    val providerId: Long,
-    val status: String
+    @SerializedName("id_necesidad") val idNecesidad: Long,
+    @SerializedName("id_prestador") val idPrestador: Long,
+    val estado: String
 )
 
 /** DTO de respuesta de la API externa Open-Meteo (clima actual para fumigación con dron). */
