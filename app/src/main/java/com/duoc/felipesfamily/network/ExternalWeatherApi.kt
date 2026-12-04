@@ -8,6 +8,7 @@ interface ExternalWeatherApi {
     @GET("v1/forecast?current_weather=true")
     suspend fun getCurrentWeather(
         @Query("latitude") latitude: Double,
-        @Query("longitude") longitude: Double
+        @Query("longitude") longitude: Double,
+        @Query("timezone") timezone: String = "auto"
     ): WeatherResponseDto
 }
